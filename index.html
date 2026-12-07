@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>信条 · 刺客信条 IV 黑旗 安卓版</title>
+<meta name="description" content="1715 年，加勒比海，海盗的黄金时代。刺客信条 IV 黑旗 Android 版 —— 我们的启动器与低端机型优化计划。">
+<style>
+:root{
+  --gold:#d4af37; --gold-2:#f2d98c; --gold-3:#8c6d1f;
+  --ink:#0a0a0c; --txt:#e9e6dd; --mut:#9b978c; --line:rgba(212,175,55,.22);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--txt);line-height:1.8;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+  font-family:"PingFang SC","Noto Sans SC","Source Han Sans SC",system-ui,-apple-system,sans-serif}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(1000px 560px at 76% -6%,rgba(212,175,55,.15),transparent 62%),
+    radial-gradient(760px 460px at 6% 16%,rgba(212,175,55,.07),transparent 60%),
+    radial-gradient(900px 720px at 50% 106%,rgba(212,175,55,.06),transparent 62%)}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.032;
+  background-image:radial-gradient(#fff 1px,transparent 1px);background-size:3px 3px}
+.wrap{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:0 22px}
+.serif{font-family:"Songti SC","Noto Serif SC",Georgia,"Times New Roman",serif}
+nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);
+  background:rgba(10,10,12,.74);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+.brand{display:flex;align-items:center;gap:10px;font-size:18px;letter-spacing:.28em;color:var(--gold-2);text-decoration:none}
+.brand i{width:9px;height:9px;background:var(--gold);transform:rotate(45deg);display:block;box-shadow:0 0 12px rgba(212,175,55,.8)}
+.navlinks{display:flex;gap:24px}
+.navlinks a{color:var(--mut);text-decoration:none;font-size:13px;letter-spacing:.05em;transition:.25s}
+.navlinks a:hover{color:var(--gold-2)}
+@media(max-width:760px){.navlinks{display:none}}
+header{padding:88px 0 70px;text-align:center}
+.creed{font-size:12.5px;letter-spacing:.42em;color:var(--gold-3);margin-bottom:24px}
+h1{font-size:clamp(40px,9vw,86px);line-height:1.06;letter-spacing:.06em;font-weight:400;
+  background:linear-gradient(180deg,#fff6d8,var(--gold-2) 42%,var(--gold) 68%,#7a5d18);
+  -webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 40px rgba(212,175,55,.2))}
+.sub{margin-top:18px;color:var(--mut);font-size:14.5px;letter-spacing:.16em}
+.sub b{color:var(--gold-2);font-weight:400}
+.cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:40px}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:15px 34px;border-radius:2px;text-decoration:none;
+  font-size:14px;letter-spacing:.1em;transition:.3s;border:1px solid transparent}
+.btn-gold{background:linear-gradient(135deg,var(--gold-2),var(--gold));color:#1a1405;font-weight:600;
+  box-shadow:0 10px 34px rgba(212,175,55,.26)}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 16px 44px rgba(212,175,55,.38)}
+.btn-ghost{border-color:var(--line);color:var(--gold-2);background:rgba(212,175,55,.04)}
+.btn-ghost:hover{border-color:var(--gold);background:rgba(212,175,55,.1);transform:translateY(-2px)}
+section{padding:82px 0}
+.kicker{font-size:11px;letter-spacing:.42em;color:var(--gold-3);margin-bottom:14px}
+h2{font-size:clamp(25px,4.4vw,38px);font-weight:400;letter-spacing:.1em;margin-bottom:14px;
+  font-family:"Songti SC","Noto Serif SC",Georgia,serif}
+.lead{color:var(--mut);max-width:660px;font-size:14.5px}
+.grid{display:grid;gap:16px;margin-top:42px}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+@media(max-width:860px){.g3,.g2{grid-template-columns:1fr}}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.028),rgba(255,255,255,.01));
+  border:1px solid rgba(255,255,255,.07);border-radius:3px;padding:26px 24px;transition:.35s;position:relative;overflow:hidden}
+.card:hover{border-color:var(--line);transform:translateY(-3px);background:rgba(212,175,55,.045)}
+.card::before{content:"";position:absolute;left:0;top:0;width:2px;height:0;
+  background:linear-gradient(var(--gold-2),var(--gold-3));transition:.4s}
+.card:hover::before{height:100%}
+.card h3{font-size:15.5px;color:var(--gold-2);font-weight:500;letter-spacing:.07em;margin-bottom:9px}
+.card p{font-size:13.5px;color:var(--mut);line-height:1.9}
+.card .num{font-size:10.5px;letter-spacing:.3em;color:var(--gold-3);margin-bottom:10px}
+.story{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:start;margin-top:34px}
+@media(max-width:860px){.story{grid-template-columns:1fr;gap:26px}}
+.story p{font-size:14.5px;color:#c9c4b8;margin-bottom:16px}
+.story p b{color:var(--gold-2);font-weight:500}
+.quote{border-left:2px solid var(--gold-3);padding:6px 0 6px 22px;font-family:"Songti SC","Noto Serif SC",Georgia,serif;
+  color:#d8c89a;font-size:14px;line-height:2.1}
+.roles{display:grid;gap:0;margin-top:8px}
+.role{padding:16px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+.role:last-child{border-bottom:0}
+.role h4{font-size:13.5px;color:var(--gold-2);letter-spacing:.08em;margin-bottom:4px;font-weight:500}
+.role span{font-size:12.5px;color:var(--mut)}
+table{width:100%;border-collapse:collapse;margin-top:32px;font-size:13.5px}
+th,td{padding:13px 12px;text-align:left;border-bottom:1px solid rgba(255,255,255,.06)}
+th{color:var(--gold-2);font-weight:500;letter-spacing:.14em;font-size:11px}
+td{color:var(--mut)}td:first-child{color:var(--txt);width:36%}
+tr:hover td{background:rgba(212,175,55,.035)}
+.steps{margin-top:36px}
+.step{display:grid;grid-template-columns:62px 1fr;gap:18px;padding:22px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+.step:last-child{border-bottom:0}
+.step .n{font-size:28px;color:var(--gold-3);font-family:Georgia,serif;line-height:1}
+.step h4{font-size:14.5px;font-weight:500;margin-bottom:4px;letter-spacing:.04em}
+.step p{font-size:13.5px;color:var(--mut)}
+code{background:rgba(212,175,55,.1);color:var(--gold-2);padding:2px 7px;border-radius:2px;
+  font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;word-break:break-all}
+details{border:1px solid rgba(255,255,255,.07);border-radius:3px;margin-bottom:10px;background:rgba(255,255,255,.015);transition:.3s}
+details[open]{border-color:var(--line);background:rgba(212,175,55,.04)}
+summary{cursor:pointer;padding:16px 20px;font-size:14px;list-style:none;display:flex;justify-content:space-between;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--gold);font-size:18px;transition:.3s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding:0 20px 17px;font-size:13.5px;color:var(--mut)}
+.road{display:grid;gap:14px;margin-top:38px}
+.r-item{display:grid;grid-template-columns:88px 1fr auto;gap:18px;align-items:center;
+  padding:18px 20px;border:1px solid rgba(255,255,255,.07);border-radius:3px;background:rgba(255,255,255,.015);transition:.3s}
+.r-item:hover{border-color:var(--line);background:rgba(212,175,55,.04)}
+.r-item .st{font-size:10.5px;letter-spacing:.18em;padding:4px 10px;border-radius:20px;text-align:center}
+.st.doing{background:rgba(212,175,55,.16);color:var(--gold-2);border:1px solid rgba(212,175,55,.35)}
+.st.done{background:rgba(110,230,190,.12);color:#6fe7c0;border:1px solid rgba(110,230,190,.3)}
+.st.next{background:rgba(255,255,255,.05);color:var(--mut);border:1px solid rgba(255,255,255,.12)}
+.r-item h4{font-size:14px;font-weight:500;color:var(--txt);margin-bottom:3px}
+.r-item p{font-size:12.5px;color:var(--mut)}
+.r-item .pct{font-size:12px;color:var(--gold-2);font-family:Georgia,serif}
+@media(max-width:700px){.r-item{grid-template-columns:1fr;gap:8px}}
+.dl{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:38px}
+@media(max-width:760px){.dl{grid-template-columns:1fr}}
+.dl-card{border:1px solid var(--line);border-radius:3px;padding:32px 28px;text-align:center;
+  background:linear-gradient(160deg,rgba(212,175,55,.07),rgba(212,175,55,.015));transition:.3s}
+.dl-card:hover{transform:translateY(-3px);border-color:var(--gold)}
+.dl-card h3{font-size:17px;color:var(--gold-2);margin-bottom:6px;letter-spacing:.13em;font-weight:500}
+.dl-card p{font-size:12.5px;color:var(--mut);margin-bottom:20px}
+footer{border-top:1px solid var(--line);padding:50px 0 42px;text-align:center}
+footer .q{font-family:"Songti SC","Noto Serif SC",Georgia,serif;color:var(--gold-3);font-size:14px;
+  letter-spacing:.18em;margin-bottom:16px}
+footer p{font-size:12px;color:#6d6a62;line-height:2;max-width:700px;margin:0 auto}
+.reveal{opacity:0;transform:translateY(20px);transition:.8s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="brand serif" href="#top"><i></i>信条</a>
+  <div class="navlinks">
+    <a href="#game">游戏</a><a href="#world">世界</a><a href="#launcher">启动器</a>
+    <a href="#lab">优化计划</a><a href="#dl">下载</a>
+  </div>
+</div></nav>
+
+<header id="top"><div class="wrap">
+  <div class="creed">1715 · THE GOLDEN AGE OF PIRACY</div>
+  <h1 class="serif">刺客信条 IV<br>黑旗</h1>
+  <div class="sub">ASSASSIN'S CREED IV · <b>BLACK FLAG</b> · ANDROID</div>
+  <div class="cta">
+    <a class="btn btn-gold" href="#dl">立即下载</a>
+    <a class="btn btn-ghost" href="https://github.com/journipittma843-del/AC4Launcher" target="_blank" rel="noopener">GitHub 源码</a>
+  </div>
+</div></header>
+
+<section id="game"><div class="wrap">
+  <div class="kicker reveal">THE GAME</div>
+  <h2 class="reveal">一艘船，一片海，一个想发财的人</h2>
+  <div class="story">
+    <div class="reveal">
+      <p>1715 年，加勒比海。西班牙王位继承战争刚刚结束，数以千计的私掠者一夜之间失业 ——
+      他们的船还在，炮还在，只是不再有人发薪水。这些人后来被称为海盗。</p>
+      <p>你扮演 <b>爱德华·肯威</b>，一个威尔士农家的次子，来到西印度群岛只为一件事：赚钱。
+      他狡猾、自大、运气好得离谱，也因此在刺客与圣殿骑士长达千年的战争里越陷越深。</p>
+      <p>这片海是自由的：从拿骚的酒吧到哈瓦那的官邸，从金士顿的奴隶市场到无人岛的沉船。
+      你可以当海盗，也可以当刺客；可以劫掠西班牙宝船，也可以只钓一整天的鱼。</p>
+      <p><b>你不必拯救世界。</b>你只要活下来，然后发财 —— 直到你发现有些事情比钱更值。</p>
+      <div class="quote">
+        「万物皆虚，万物皆允。」<br>
+        <span style="font-size:12px;color:var(--mut);font-family:inherit">Nothing is true, everything is permitted.</span>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="roles">
+        <div class="role"><h4>寒鸦号</h4><span>你的船。从一艘小帆船升到满级战舰，撞角、侧舷炮、迫击炮、火药桶，全都自己升。</span></div>
+        <div class="role"><h4>加勒比海</h4><span>五十多个可登陆地点、二十余座岛屿，海面下还有沉船、鲸群与传说中的巨兽。</span></div>
+        <div class="role"><h4>刺客与圣殿</h4><span>观察所、圣者、先行者之血。剧情把黑旗与整个系列的现代线牢牢拴在一起。</span></div>
+        <div class="role"><h4>现代线</h4><span>戴斯蒙德已在《刺客信条 III》结局牺牲。你是 Abstergo 的无名员工，在头显里回放爱德华的记忆。</span></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section id="world"><div class="wrap">
+  <div class="kicker reveal">WHAT YOU DO</div>
+  <h2 class="reveal">上岸、下海、还有一大堆活要干</h2>
+  <div class="grid g3">
+    <div class="card reveal"><div class="num">01</div><h3>海战</h3>
+      <p>侧舷齐射、撞角冲撞、链弹破帆、火药桶投掷。敌舰的等级决定战利品，也决定你该不该打。</p></div>
+    <div class="card reveal"><div class="num">02</div><h3>登船与劫掠</h3>
+      <p>把敌舰打到残血就能跳帮。抢货、抢人、抢船，船员会因此更服你，你的船也更强。</p></div>
+    <div class="card reveal"><div class="num">03</div><h3>潜行与暗杀</h3>
+      <p>草丛、屋顶、水下、边缘拉人。正面硬刚不是唯一解，往往也不是最好的解。</p></div>
+    <div class="card reveal"><div class="num">04</div><h3>打猎与制作</h3>
+      <p>鲨鱼、鲸、野猪、鳄鱼 —— 皮料能换血量上限、弹药容量与装备，这是活下去的关键。</p></div>
+    <div class="card reveal"><div class="num">05</div><h3>舰队经营</h3>
+      <p>把缴获的船派去做贸易航线，隔天回来收钱。躺着赚钱，这才是海盗的浪漫。</p></div>
+    <div class="card reveal"><div class="num">06</div><h3>宝藏与秘境</h3>
+      <p>藏宝图、玛雅遗迹、潜水点、传奇战舰。地图上那些问号，每一个都值得游过去看一眼。</p></div>
+  </div>
+</div></section>
+
+<section id="launcher"><div class="wrap">
+  <div class="kicker reveal">OUR LAUNCHER</div>
+  <h2 class="reveal">我们做的这层壳</h2>
+  <p class="lead reveal">游戏本体是移植版。我们做的是它外面那层 —— 把参数摆对、把文件找齐、把画面调顺，
+  并且让它在不同机器上尽量少出事。</p>
+  <div class="grid g3">
+    <div class="card reveal"><div class="num">01</div><h3>七语言同步</h3>
+      <p>界面切了，游戏里的菜单和语音也跟着切。中文、英语、俄语、日语、韩语、法语、德语。</p></div>
+    <div class="card reveal"><div class="num">02</div><h3>画面滤镜</h3>
+      <p>复古、冷调、压暗、夜间、自然去黄、电影感、加勒比。可叠暗角与颗粒，四档强度实时生效。</p></div>
+    <div class="card reveal"><div class="num">03</div><h3>游戏内面板</h3>
+      <p>右上角可拖动的齿轮。帧率、字幕黑底、滤镜浓度，边玩边调，退出自动收起。</p></div>
+    <div class="card reveal"><div class="num">04</div><h3>字幕黑底</h3>
+      <p>亮场景里白字看不清？屏幕底部铺一层可调浓度的渐变黑，字幕立刻浮出来。</p></div>
+    <div class="card reveal"><div class="num">05</div><h3>存档快照</h3>
+      <p>每次启动前自动备份，保留八份。存档页一点就回滚 —— 死了不怕，坏档也不怕。</p></div>
+    <div class="card reveal"><div class="num">06</div><h3>运行文件导入</h3>
+      <p>不用手动拷 8.8 万个着色器。选一次移植包，剩下的交给它，带进度、能续传。</p></div>
+  </div>
+</div></section>
+
+<section id="lab"><div class="wrap">
+  <div class="kicker reveal">RESEARCH · ONGOING</div>
+  <h2 class="reveal">我们正在钻研的：让低端机也能上船</h2>
+  <p class="lead reveal">这可能是现在最要紧的事。移植版对硬件的要求，比它 2013 年的画面看上去高得多 ——
+  因为它是「翻译」过来的，不是原生写的。我们正在一项一项把开销压下去。</p>
+
+  <div class="road">
+    <div class="r-item reveal">
+      <span class="st done">已完成</span>
+      <div><h4>渲染分辨率分级</h4><p>内部按 100% / 85% / 70% 渲染再放大输出，先降像素量，再谈帧数。</p></div>
+      <span class="pct">✓</span>
+    </div>
+    <div class="r-item reveal">
+      <span class="st done">已完成</span>
+      <div><h4>动态视距与密度缩放</h4><p>车流、行人、场景物件按比例削减，远景动态收缩 —— 保住近处，砍掉看不见的。</p></div>
+      <span class="pct">✓</span>
+    </div>
+    <div class="r-item reveal">
+      <span class="st done">已完成</span>
+      <div><h4>热保护与帧率上限</h4><p>烫了就自动降帧，而不是烫到强制降频再卡成幻灯片。可关，但默认开。</p></div>
+      <span class="pct">✓</span>
+    </div>
+    <div class="r-item reveal">
+      <span class="st doing">进行中</span>
+      <div><h4>着色器预热与缓存</h4><p>把首次进图的编译开销提前做掉，避免玩到一半突然卡三秒。</p></div>
+      <span class="pct">60%</span>
+    </div>
+    <div class="r-item reveal">
+      <span class="st doing">进行中</span>
+      <div><h4>驱动自动回退</h4><p>Turnip 起不来就退回系统驱动，而不是直接黑屏。不同机型差别太大。</p></div>
+      <span class="pct">45%</span>
+    </div>
+    <div class="r-item reveal">
+      <span class="st next">计划中</span>
+      <div><h4>插帧（帧生成）</h4><p>两帧之间补一帧，用 30 帧的算力换 60 帧的观感。层已搭好，还在调。</p></div>
+      <span class="pct">—</span>
+    </div>
+    <div class="r-item reveal">
+      <span class="st next">计划中</span>
+      <div><h4>机型档位预设</h4><p>按 SoC 与内存自动套一组参数，用户不用懂「渲染缩放」是什么。</p></div>
+      <span class="pct">—</span>
+    </div>
+    <div class="r-item reveal">
+      <span class="st next">计划中</span>
+      <div><h4>内存占用压缩</h4><p>低内存机型（6 GB 以下）经常被系统杀掉，要从资源加载策略上减负。</p></div>
+      <span class="pct">—</span>
+    </div>
+  </div>
+
+  <table class="reveal">
+    <tr><th>档位</th><th>建议设置</th></tr>
+    <tr><td>低端（骁龙 7 系 / 6 GB）</td><td>渲染 70% · 帧率上限 30 · 热保护开 · 密度最低 · 关滤镜</td></tr>
+    <tr><td>中端（骁龙 870 / 8 GB）</td><td>渲染 85% · 帧率上限 30~60 · 热保护开 · 中密度</td></tr>
+    <tr><td>高端（骁龙 8 系 / 12 GB）</td><td>渲染 100% · 帧率 60 · 可开滤镜与颗粒 · 高密度</td></tr>
+  </table>
+</div></section>
+
+<section id="how"><div class="wrap">
+  <div class="kicker reveal">GET STARTED</div>
+  <h2 class="reveal">四步上船</h2>
+  <div class="steps">
+    <div class="step reveal"><div class="n serif">01</div><div><h4>安装启动器</h4>
+      <p>首次打开会申请「所有文件访问」与「显示在其他应用上层」，分别用于读取镜像和叠加层。</p></div></div>
+    <div class="step reveal"><div class="n serif">02</div><div><h4>导入运行文件</h4>
+      <p>提示缺失时点「从移植包 APK 导入运行文件」，选一次，全自动，约 1.5 GB。</p></div></div>
+    <div class="step reveal"><div class="n serif">03</div><div><h4>指定游戏镜像</h4>
+      <p>自动扫描常见目录；找不到就手动选。认的是文件内容，不是文件名。</p></div></div>
+    <div class="step reveal"><div class="n serif">04</div><div><h4>启动与调校</h4>
+      <p>自检通过后点启动。进游戏点右上角齿轮，按自己机器的脾气调参数。</p></div></div>
+  </div>
+</div></section>
+
+<section id="faq"><div class="wrap">
+  <div class="kicker reveal">TROUBLESHOOTING</div>
+  <h2 class="reveal">常见问题</h2>
+  <div style="margin-top:32px">
+    <details class="reveal"><summary>红屏 self test FAILED</summary><p>缺 <code>code/</code> 或 <code>spv/</code>，用「从移植包 APK 导入运行文件」补齐。</p></details>
+    <details class="reveal"><summary>黑屏但有声音</summary><p>着色器没加载完。确认 <code>spv/</code> 里约 8.8 万个文件都在，不足就重新导入。</p></details>
+    <details class="reveal"><summary>提示未找到镜像</summary><p>镜像改名了或没有存储权限。点「选择镜像文件」手动指定即可。</p></details>
+    <details class="reveal"><summary>帧率不显示</summary><p>缺悬浮窗权限，到性能页点「授予悬浮窗权限」。</p></details>
+    <details class="reveal"><summary>语言切了游戏里没变</summary><p>游戏把语言记在存档配置里，切换后首次启动会自动重建，画质选项会回默认，属正常。</p></details>
+    <details class="reveal"><summary>低端机卡顿怎么办</summary><p>渲染缩放降到 70%、帧率上限 30、热保护开、密度最低、关掉滤镜与颗粒。仍不稳就等我们的机型预设。</p></details>
+  </div>
+</div></section>
+
+<section id="dl"><div class="wrap">
+  <div class="kicker reveal">DOWNLOAD</div>
+  <h2 class="reveal">获取</h2>
+  <p class="lead reveal">启动器免费。游戏镜像与引擎运行文件需自行准备，我们不提供游戏本体。</p>
+  <div class="dl">
+    <div class="dl-card reveal"><h3>夸克网盘</h3><p>启动器与更新说明</p>
+      <a class="btn btn-gold" href="https://pan.quark.cn/s/ae12f2b9c21b" target="_blank" rel="noopener">前往下载</a></div>
+    <div class="dl-card reveal"><h3>GitHub</h3><p>源码 · 构建脚本 · 技术文档</p>
+      <a class="btn btn-ghost" href="https://github.com/journipittma843-del/AC4Launcher" target="_blank" rel="noopener">一键直达</a></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="q serif">NOTHING IS TRUE. EVERYTHING IS PERMITTED.</div>
+  <p>本项目为社区自制的启动与调校工具，不包含任何游戏本体、游戏资源或引擎二进制文件。<br>
+  Assassin's Creed® 及相关商标归 Ubisoft Entertainment 所有。<br>
+  请在自持设备上用于个人用途，不提供游戏下载，不绕过任何版权保护。</p>
+</div></footer>
+
+<script>
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=(i%6*55)+'ms';io.observe(el);});
+</script>
+</body>
+</html>
